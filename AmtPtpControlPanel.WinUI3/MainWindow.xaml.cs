@@ -15,10 +15,16 @@ namespace AmtPtpControlPanel.WinUI3
     {
         private bool _updatingLanguageCombo;
         private bool _updatingLiveViewOptions;
+        private bool _showingGitHubDialog;
+        private uint? _batteryLevel;
+        private string? _batterySource;
+        private DateTime? _batteryLastUpdated;
 
         public MainWindow()
         {
             InitializeComponent();
+
+            NavView.SelectedItem = NavMainItem;
 
             SystemBackdrop = new MicaBackdrop();
             Title = LocalizationManager.GetString("Main", "Magic Trackpad 2 Control Panel");
@@ -83,6 +89,66 @@ namespace AmtPtpControlPanel.WinUI3
             LoadSettings();
 
             await UpdateBatteryAsync(showErrorOnFailure: false);
+        }
+
+        private static readonly SolidColorBrush NavIconLightBrush = new SolidColorBrush(Colors.Black);
+        private static readonly SolidColorBrush NavIconDarkBrush = new SolidColorBrush(Colors.White);
+
+        private void OutlinedPathIcon_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (sender is not PathIcon icon)
+                return;
+
+            ApplyOutlinedPathIconStyle(icon);
+            icon.ActualThemeChanged += (s, e) =>
+                icon.DispatcherQueue.TryEnqueue(() => ApplyOutlinedPathIconStyle(icon));
+        }
+
+        private static void ApplyOutlinedPathIconStyle(PathIcon icon)
+        {
+            Microsoft.UI.Xaml.Shapes.Path? path = FindDescendantPath(icon);
+            if (path == null)
+                return;
+
+            // PathIcon only draws a filled shape. Clear the fill and stroke the same
+            // geometry so the navigation icons match the outlined icons in the app.
+            // Reapply whenever the template may have rebuilt its Path (theme changes).
+            path.Fill = null;
+            path.StrokeThickness = 1.0;
+            path.StrokeLineJoin = PenLineJoin.Round;
+            path.StrokeStartLineCap = PenLineCap.Round;
+            path.StrokeEndLineCap = PenLineCap.Round;
+            path.Stroke = icon.ActualTheme == ElementTheme.Dark ? NavIconDarkBrush : NavIconLightBrush;
+        }
+
+        private void RestyleNavIcons()
+        {
+            ApplyOutlinedPathIconStyle(LiveViewNavIcon);
+            ApplyOutlinedPathIconStyle(GitHubNavIcon);
+        }
+
+        private static Microsoft.UI.Xaml.Shapes.Path? FindDescendantPath(DependencyObject root)
+        {
+            int count = VisualTreeHelper.GetChildrenCount(root);
+            for (int i = 0; i < count; i++)
+            {
+                DependencyObject child = VisualTreeHelper.GetChild(root, i);
+                if (child is Microsoft.UI.Xaml.Shapes.Path path)
+                    return path;
+
+                Microsoft.UI.Xaml.Shapes.Path? descendant = FindDescendantPath(child);
+                if (descendant != null)
+                    return descendant;
+            }
+
+            return null;
+        }
+
+        private void NavView_Loaded(object sender, RoutedEventArgs e)
+        {
+            // NavigationView can reset IsPaneOpen when its template is first applied,
+            // so close the pane once it is loaded to ensure it starts minimized.
+            DispatcherQueue.TryEnqueue(() => NavView.IsPaneOpen = false);
         }
 
         private void PopulateLanguageCombo()
@@ -190,10 +256,15 @@ namespace AmtPtpControlPanel.WinUI3
             AllowNonAdminAccessText.Text = T("ctlAllowNonAdminAccess", "ADVANCED: Let non-admin apps communicate with the drivers");
             LanguageLabel.Text = T("ctlLanguage", "UI language");
 
-            BatteryTitle.Text = T("Section.Battery", "Battery");
+            BatteryTitle.Text = _batteryLevel is uint level
+                ? string.Format("{0} ({1}%)", T("Section.Battery", "Battery"), level)
+                : T("Section.Battery", "Battery");
+            BatteryStatusText.Text = FormatBatteryStatus();
             UpdateBatteryButton.Content = T("ctlBatteryUpdate", "Update Battery");
 
-            LiveViewTitle.Text = T("Section.LiveView", "Live view");
+            NavMainItem.Content = T("Section.Main", "Main");
+            NavLiveViewItem.Content = T("Section.LiveView", "Live view");
+            NavGitHubItem.Content = T("Link.GitHub", "Project on GitHub");
             PadColorLabel.Text = T("LiveView.PadColor", "Trackpad color");
             PadColorWhite.Content = T("LiveView.PadWhite", "White");
             PadColorBlack.Content = T("LiveView.PadBlack", "Black");
@@ -207,7 +278,6 @@ namespace AmtPtpControlPanel.WinUI3
 
             TouchpadSettingsButton.Content = T("ctlTouchpadSettings", "Windows Touchpad Settings");
             ApplyButton.Content = T("ctlApply", "Apply");
-            GitHubLink.Content = T("Link.GitHub", "Project on GitHub");
         }
 
         private void LoadSettings()
@@ -283,14 +353,60 @@ namespace AmtPtpControlPanel.WinUI3
             LiveViewStopWarning.Visibility = pointerStopEnabled ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private void LiveViewExpander_Expanding(Expander sender, ExpanderExpandingEventArgs args)
+        private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
-            LiveView.Start(WinRT.Interop.WindowNative.GetWindowHandle(this));
+            if (ReferenceEquals(args.SelectedItem, NavLiveViewItem))
+            {
+                MainPane.Visibility = Visibility.Collapsed;
+                LiveViewPane.Visibility = Visibility.Visible;
+                LiveView.Start(WinRT.Interop.WindowNative.GetWindowHandle(this));
+            }
+            else if (ReferenceEquals(args.SelectedItem, NavMainItem))
+            {
+                LiveView.Stop();
+                LiveViewPane.Visibility = Visibility.Collapsed;
+                MainPane.Visibility = Visibility.Visible;
+            }
+
+            // Selection visual states can reapply PathIcon's fill; restore the outline.
+            DispatcherQueue.TryEnqueue(RestyleNavIcons);
         }
 
-        private void LiveViewExpander_Collapsed(Expander sender, ExpanderCollapsedEventArgs args)
+        private async void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
         {
-            LiveView.Stop();
+            if (!ReferenceEquals(args.InvokedItemContainer, NavGitHubItem) || _showingGitHubDialog)
+                return;
+
+            _showingGitHubDialog = true;
+            try
+            {
+                ContentDialog dialog = new ContentDialog
+                {
+                    XamlRoot = RootGrid.XamlRoot,
+                    Title = T("Message.OpenGitHubTitle", "Open project webpage"),
+                    Content = T("Message.OpenGitHubMessage", "This will open the project's GitHub page in your web browser."),
+                    PrimaryButtonText = T("Message.OK", "OK"),
+                    CloseButtonText = T("Message.Cancel", "Cancel"),
+                    DefaultButton = ContentDialogButton.Primary
+                };
+
+                ContentDialogResult result = await dialog.ShowAsync();
+                if (result != ContentDialogResult.Primary)
+                    return;
+
+                Process.Start(new ProcessStartInfo("https://github.com/vitoplantamura/MagicTrackpad2ForWindows")
+                {
+                    UseShellExecute = true
+                });
+            }
+            catch
+            {
+                // Opening the browser is best-effort only.
+            }
+            finally
+            {
+                _showingGitHubDialog = false;
+            }
         }
 
         private void PadColorComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -421,17 +537,29 @@ namespace AmtPtpControlPanel.WinUI3
             if (level > 100)
                 return;
 
+            _batteryLevel = level;
             BatteryProgressBar.Value = level;
 
             int bucket = Math.Clamp((int)Math.Round(level / 10.0, MidpointRounding.AwayFromZero), 0, 10);
             int glyphCode = source == "USB" ? 0xF5FD + bucket : 0xF5F2 + bucket;
             BatteryIcon.Glyph = ((char)glyphCode).ToString();
 
+            _batterySource = source;
+            _batteryLastUpdated = DateTime.Now;
+
             BatteryTitle.Text = string.Format("{0} ({1}%)", T("Section.Battery", "Battery"), level);
-            BatteryStatusText.Text = string.Format(
+            BatteryStatusText.Text = FormatBatteryStatus();
+        }
+
+        private string FormatBatteryStatus()
+        {
+            if (_batterySource == null || _batteryLastUpdated is not DateTime updated)
+                return "";
+
+            return string.Format(
                 T("Battery.LastUpdated", "Battery ({0}) --- LAST UPDATED: {1}"),
-                source,
-                DateTime.Now.ToString(CultureInfo.CurrentCulture));
+                _batterySource,
+                updated.ToString(CultureInfo.CurrentCulture));
         }
 
         private async Task<bool> SaveSettingsAsync()

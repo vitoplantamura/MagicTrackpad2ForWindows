@@ -2,6 +2,7 @@
 <Localization>
   <Language id="en">
     <String id="Main">Magic Trackpad 2 Control Panel</String>
+    <String id="Section.Main">Main</String>
     <String id="Section.ClickFeedbackMacOS">MacOS click options</String>
     <String id="ctlMacOSClickOptions">Use macOS Click Options:</String>
     <String id="ctlSilentClicking">Silent clicking</String>
@@ -30,6 +31,10 @@
     <String id="ctlApply">Apply</String>
     <String id="ctlLanguage">UI language</String>
     <String id="Link.GitHub">Project on GitHub</String>
+    <String id="Message.OpenGitHubTitle">Open project webpage</String>
+    <String id="Message.OpenGitHubMessage">This will open the project's GitHub page in your web browser.</String>
+    <String id="Message.OK">OK</String>
+    <String id="Message.Cancel">Cancel</String>
     <String id="Message.Error">Error</String>
     <String id="Message.NoDevice">No Magic Trackpad 2 connected via USB or Bluetooth found.</String>
     <String id="Message.PressureInvalid">Pressure must be greater than or equal to 0.</String>
@@ -53,6 +58,7 @@
 
   <Language id="it">
     <String id="Main">Pannello di controllo Magic Trackpad 2</String>
+    <String id="Section.Main">Principale</String>
     <String id="Section.ClickFeedbackMacOS">Opzioni clic di macOS</String>
     <String id="ctlMacOSClickOptions">Usa opzioni clic di macOS:</String>
     <String id="ctlSilentClicking">Clic silenzioso</String>
@@ -81,6 +87,10 @@
     <String id="ctlApply">Applica</String>
     <String id="ctlLanguage">Lingua interfaccia</String>
     <String id="Link.GitHub">Progetto su GitHub</String>
+    <String id="Message.OpenGitHubTitle">Apri la pagina web del progetto</String>
+    <String id="Message.OpenGitHubMessage">Verrà aperta nel browser la pagina GitHub del progetto.</String>
+    <String id="Message.OK">OK</String>
+    <String id="Message.Cancel">Annulla</String>
     <String id="Message.Error">Errore</String>
     <String id="Message.NoDevice">Nessun Magic Trackpad 2 connesso via USB o Bluetooth trovato.</String>
     <String id="Message.PressureInvalid">La pressione deve essere maggiore o uguale a 0.</String>
@@ -104,6 +114,7 @@
 
   <Language id="es">
     <String id="Main">Panel de control del Magic Trackpad 2</String>
+    <String id="Section.Main">Principal</String>
     <String id="Section.ClickFeedbackMacOS">Opciones de clic de macOS</String>
     <String id="ctlMacOSClickOptions">Usar opciones de clic de macOS:</String>
     <String id="ctlSilentClicking">Clic silencioso</String>
@@ -132,6 +143,10 @@
     <String id="ctlApply">Aplicar</String>
     <String id="ctlLanguage">Idioma de la interfaz</String>
     <String id="Link.GitHub">Proyecto en GitHub</String>
+    <String id="Message.OpenGitHubTitle">Abrir la página web del proyecto</String>
+    <String id="Message.OpenGitHubMessage">Se abrirá la página de GitHub del proyecto en el navegador.</String>
+    <String id="Message.OK">Aceptar</String>
+    <String id="Message.Cancel">Cancelar</String>
     <String id="Message.Error">Error</String>
     <String id="Message.NoDevice">No se encontró ningún Magic Trackpad 2 conectado por USB o Bluetooth.</String>
     <String id="Message.PressureInvalid">La presión debe ser mayor o igual que 0.</String>
@@ -155,6 +170,7 @@
 
   <Language id="fr">
     <String id="Main">Panneau de configuration Magic Trackpad 2</String>
+    <String id="Section.Main">Principal</String>
     <String id="Section.ClickFeedbackMacOS">Options de clic de macOS</String>
     <String id="ctlMacOSClickOptions">Utiliser les options de clic de macOS :</String>
     <String id="ctlSilentClicking">Clic silencieux</String>
@@ -183,6 +199,10 @@
     <String id="ctlApply">Appliquer</String>
     <String id="ctlLanguage">Langue de l'interface</String>
     <String id="Link.GitHub">Projet sur GitHub</String>
+    <String id="Message.OpenGitHubTitle">Ouvrir la page web du projet</String>
+    <String id="Message.OpenGitHubMessage">La page GitHub du projet va s'ouvrir dans votre navigateur.</String>
+    <String id="Message.OK">OK</String>
+    <String id="Message.Cancel">Annuler</String>
     <String id="Message.Error">Erreur</String>
     <String id="Message.NoDevice">Aucun Magic Trackpad 2 connecté par USB ou Bluetooth n'a été trouvé.</String>
     <String id="Message.PressureInvalid">La pression doit être supérieure ou égale à 0.</String>
@@ -206,6 +226,7 @@
 
   <Language id="de">
     <String id="Main">Magic Trackpad 2-Systemsteuerung</String>
+    <String id="Section.Main">Haupt</String>
     <String id="Section.ClickFeedbackMacOS">macOS-Klickoptionen</String>
     <String id="ctlMacOSClickOptions">macOS-Klickoptionen verwenden:</String>
     <String id="ctlSilentClicking">Lautloses Klicken</String>
@@ -234,6 +255,10 @@
     <String id="ctlApply">Übernehmen</String>
     <String id="ctlLanguage">Oberflächensprache</String>
     <String id="Link.GitHub">Projekt auf GitHub</String>
+    <String id="Message.OpenGitHubTitle">Projekt-Webseite öffnen</String>
+    <String id="Message.OpenGitHubMessage">Die GitHub-Seite des Projekts wird in Ihrem Browser geöffnet.</String>
+    <String id="Message.OK">OK</String>
+    <String id="Message.Cancel">Abbrechen</String>
     <String id="Message.Error">Fehler</String>
     <String id="Message.NoDevice">Kein Magic Trackpad 2 über USB oder Bluetooth gefunden.</String>
     <String id="Message.PressureInvalid">Der Druck muss größer oder gleich 0 sein.</String>
@@ -257,6 +282,7 @@
 
   <Language id="pt">
     <String id="Main">Painel de controle do Magic Trackpad 2</String>
+    <String id="Section.Main">Principal</String>
     <String id="Section.ClickFeedbackMacOS">Opções de clique do macOS</String>
     <String id="ctlMacOSClickOptions">Usar opções de clique do macOS:</String>
     <String id="ctlSilentClicking">Clique silencioso</String>
@@ -285,6 +311,10 @@
     <String id="ctlApply">Aplicar</String>
     <String id="ctlLanguage">Idioma da interface</String>
     <String id="Link.GitHub">Projeto no GitHub</String>
+    <String id="Message.OpenGitHubTitle">Abrir página web do projeto</String>
+    <String id="Message.OpenGitHubMessage">A página do projeto no GitHub será aberta no navegador.</String>
+    <String id="Message.OK">OK</String>
+    <String id="Message.Cancel">Cancelar</String>
     <String id="Message.Error">Erro</String>
     <String id="Message.NoDevice">Nenhum Magic Trackpad 2 conectado via USB ou Bluetooth foi encontrado.</String>
     <String id="Message.PressureInvalid">A pressão deve ser maior ou igual a 0.</String>
@@ -308,6 +338,7 @@
 
   <Language id="ru">
     <String id="Main">Панель управления Magic Trackpad 2</String>
+    <String id="Section.Main">Главная</String>
     <String id="Section.ClickFeedbackMacOS">Параметры нажатия macOS</String>
     <String id="ctlMacOSClickOptions">Использовать параметры нажатия macOS:</String>
     <String id="ctlSilentClicking">Бесшумное нажатие</String>
@@ -336,6 +367,10 @@
     <String id="ctlApply">Применить</String>
     <String id="ctlLanguage">Язык интерфейса</String>
     <String id="Link.GitHub">Проект на GitHub</String>
+    <String id="Message.OpenGitHubTitle">Открыть веб-страницу проекта</String>
+    <String id="Message.OpenGitHubMessage">Страница проекта на GitHub откроется в браузере.</String>
+    <String id="Message.OK">ОК</String>
+    <String id="Message.Cancel">Отмена</String>
     <String id="Message.Error">Ошибка</String>
     <String id="Message.NoDevice">Magic Trackpad 2 не найден через USB или Bluetooth.</String>
     <String id="Message.PressureInvalid">Давление должно быть больше или равно 0.</String>
@@ -359,6 +394,7 @@
 
   <Language id="zh">
     <String id="Main">Magic Trackpad 2 控制面板</String>
+    <String id="Section.Main">主页</String>
     <String id="Section.ClickFeedbackMacOS">macOS 点按选项</String>
     <String id="ctlMacOSClickOptions">使用 macOS 点按选项：</String>
     <String id="ctlSilentClicking">静默点按</String>
@@ -387,6 +423,10 @@
     <String id="ctlApply">应用</String>
     <String id="ctlLanguage">界面语言</String>
     <String id="Link.GitHub">GitHub 上的项目</String>
+    <String id="Message.OpenGitHubTitle">打开项目网页</String>
+    <String id="Message.OpenGitHubMessage">将在浏览器中打开项目的 GitHub 页面。</String>
+    <String id="Message.OK">确定</String>
+    <String id="Message.Cancel">取消</String>
     <String id="Message.Error">错误</String>
     <String id="Message.NoDevice">未找到通过 USB 或蓝牙连接的 Magic Trackpad 2。</String>
     <String id="Message.PressureInvalid">压力必须大于或等于 0。</String>
@@ -410,6 +450,7 @@
 
   <Language id="ja">
     <String id="Main">Magic Trackpad 2 コントロールパネル</String>
+    <String id="Section.Main">メイン</String>
     <String id="Section.ClickFeedbackMacOS">macOS のクリックオプション</String>
     <String id="ctlMacOSClickOptions">macOS のクリックオプションを使用:</String>
     <String id="ctlSilentClicking">サイレントクリック</String>
@@ -438,6 +479,10 @@
     <String id="ctlApply">適用</String>
     <String id="ctlLanguage">UI の言語</String>
     <String id="Link.GitHub">GitHub のプロジェクト</String>
+    <String id="Message.OpenGitHubTitle">プロジェクトの Web ページを開く</String>
+    <String id="Message.OpenGitHubMessage">ブラウザーでプロジェクトの GitHub ページを開きます。</String>
+    <String id="Message.OK">OK</String>
+    <String id="Message.Cancel">キャンセル</String>
     <String id="Message.Error">エラー</String>
     <String id="Message.NoDevice">USB または Bluetooth で接続された Magic Trackpad 2 が見つかりません。</String>
     <String id="Message.PressureInvalid">圧力は 0 以上である必要があります。</String>
@@ -461,6 +506,7 @@
 
   <Language id="ko">
     <String id="Main">Magic Trackpad 2 제어판</String>
+    <String id="Section.Main">기본</String>
     <String id="Section.ClickFeedbackMacOS">macOS 클릭 옵션</String>
     <String id="ctlMacOSClickOptions">macOS 클릭 옵션 사용:</String>
     <String id="ctlSilentClicking">무소음 클릭</String>
@@ -489,6 +535,10 @@
     <String id="ctlApply">적용</String>
     <String id="ctlLanguage">UI 언어</String>
     <String id="Link.GitHub">GitHub 프로젝트</String>
+    <String id="Message.OpenGitHubTitle">프로젝트 웹 페이지 열기</String>
+    <String id="Message.OpenGitHubMessage">브라우저에서 프로젝트의 GitHub 페이지를 엽니다.</String>
+    <String id="Message.OK">확인</String>
+    <String id="Message.Cancel">취소</String>
     <String id="Message.Error">오류</String>
     <String id="Message.NoDevice">USB 또는 Bluetooth로 연결된 Magic Trackpad 2를 찾을 수 없습니다.</String>
     <String id="Message.PressureInvalid">압력은 0보다 크거나 같아야 합니다.</String>
